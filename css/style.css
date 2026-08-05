@@ -1,0 +1,162 @@
+/* Base Style System Reset */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: system-ui, -apple-system, sans-serif;
+    color: #222;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    min-height: 100vh;
+}
+
+/* Base Spacing Adjustment 1: Padding spacing rules on outer body main boundary */
+.site-main {
+    padding: 30px 15px;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 24px; /* Base Spacing Adjustment 2 */
+}
+
+/* 📱 MOBILE FIRST STANDARDS: Default state collapses items safely into 1-column rows */
+.site-header, .team-grid, .product-section, .site-footer {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+}
+
+.site-header {
+    background-color: #f8f9fa;
+    padding: 20px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.logo {
+    font-weight: 800;
+    font-size: 1.4rem;
+}
+
+/* Team Section Mobile rules */
+.team-card {
+    display: grid;
+    gap: 12px;
+    text-align: center;
+    border: 1px solid #e5e7eb;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.avatar-box {
+    background-color: #f3f4f6;
+    height: 100px;
+    display: grid;
+    place-items: center;
+    font-size: 2rem;
+}
+
+/* Requirement: Hide description paragraph completely on small screen displays */
+.team-desc {
+    display: none; 
+}
+
+/* Product Section Mobile rules */
+.product-card {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    border: 1px solid #e5e7eb;
+    padding: 16px;
+    margin-bottom: 20px;
+}
+
+.product-img {
+    background-color: #e5e7eb;
+    height: 180px;
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+}
+
+/* Footer Section Mobile styles */
+.site-footer {
+    background-color: #111827;
+    color: #f9fafb;
+    padding: 40px 20px;
+}
+
+.footer-column {
+    display: grid;
+    gap: 10px;
+}
+
+.footer-column a {
+    color: #9ca3af;
+    text-decoration: none;
+}
+
+.footer-btn {
+    padding: 8px;
+    cursor: pointer;
+    background: #374151;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+}
+
+
+/* ------------------------------------------------------------- */
+/* 📟 TABLET VIEW BREAKPOINT (Intermediate scaling mechanics)   */
+/* ------------------------------------------------------------- */
+@media (min-width: 600px) {
+    /* Team transforms gracefully into 2 fluid responsive columns layout pattern */
+    .team-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Requirement Met: Paragraph details become visible on larger screen layouts */
+    .team-desc {
+        display: block;
+    }
+}
+
+
+/* ------------------------------------------------------------- */
+/* 🖥️ DESKTOP VIEW BREAKPOINT (Max horizontal allocation width) */
+/* ------------------------------------------------------------- */
+@media (min-width: 900px) {
+    .site-main {
+        max-width: 1100px;
+        margin: 0 auto;
+    }
+
+    /* Team grid columns adjust automatically into 3 side-by-side cells */
+    .team-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    /* Product card splits internally into 2 clean responsive structural columns */
+    .product-card {
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: 40px;
+    }
+
+    /* Requirement: Utilizing order properties to manipulate left vs right structure */
+    .row-normal .product-img  { order: 1; }
+    .row-normal .product-text { order: 2; }
+
+    /* Flipped layout structure rule configuration via grid tracking mechanics */
+    .row-reverse .product-img { order: 2; }
+    .row-reverse .product-text { order: 1; }
+
+    /* Footer changes from vertical column stacks into horizontal layout columns */
+    .site-footer {
+        grid-template-columns: repeat(3, 1fr);
+        padding: 40px 80px;
+    }
+}
